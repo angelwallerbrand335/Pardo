@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PARDO — Camisas de Diseño Propio</title>
+<meta name="description" content="PARDO: camisas de diseño propio hechas en Colombia. Catálogo y pedidos personalizados por WhatsApp."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --paper:#e9e1cd;        /* fondo principal — papel kraft claro */
+  --paper2:#f4eee0;       /* tarjetas / superficies elevadas */
+  --ink:#1c1813;          /* texto principal, casi negro tinta */
+  --ink-soft:#5a5448;     /* texto secundario */
+  --stamp:#cf4520;        /* tinta de sello — rojo-naranja serigrafía */
+  --thread:#37502c;       /* hilo / verde oliva, uso escaso */
+  --line:rgba(28,24,19,.2);
+  --line-soft:rgba(28,24,19,.1);
+  --r:2px;
+  --ff-d:'Anton',Impact,sans-serif;       /* display, afiche */
+  --ff-b:'Work Sans',system-ui,sans-serif; /* cuerpo */
+  --ff-m:'Space Mono',monospace;          /* utilitaria / etiquetas */
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff-b);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* halftone / textura de papel */
+.halftone{
+  background-image:radial-gradient(circle, rgba(28,24,19,.10) 1px, transparent 1.4px);
+  background-size:11px 11px;
+}
+
+/* marca de registro (cruz dentro de círculo) — elemento firma del sitio */
+.regmark{position:relative;width:22px;height:22px;flex-shrink:0}
+.regmark::before,.regmark::after{content:"";position:absolute;background:currentColor}
+.regmark::before{left:50%;top:0;width:1px;height:100%;transform:translateX(-50%)}
+.regmark::after{top:50%;left:0;height:1px;width:100%;transform:translateY(-50%)}
+.regmark span{position:absolute;inset:3px;border:1px solid currentColor;border-radius:50%}
+
+.eyebrow{
+  font-family:var(--ff-m);font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--ink-soft);display:flex;align-items:center;gap:10px;
+}
+.eyebrow .regmark{color:var(--stamp)}
+
+/* ============ NAV ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:20px 0;transition:background .25s,padding .25s,border-color .25s;border-bottom:1px solid transparent}
+.nav.stuck{background:rgba(233,225,205,.92);backdrop-filter:blur(8px);padding:13px 0;border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--ff-d);font-size:1.7rem;letter-spacing:.03em;color:var(--ink)}
+.logo span{color:var(--stamp)}
+.nav-menu{display:flex;align-items:center;gap:30px}
+.nav-menu a{font-family:var(--ff-m);font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);position:relative;padding-bottom:3px}
+.nav-menu a:not(.nav-cta):hover{color:var(--ink)}
+.nav-menu a:not(.nav-cta)::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--stamp);transition:width .2s}
+.nav-menu a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{background:var(--ink);color:var(--paper2)!important;padding:9px 18px;border-radius:var(--r)}
+.nav-cta:hover{background:var(--stamp)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{display:block;width:22px;height:2px;background:var(--ink);transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 60px;overflow:hidden}
+.hero .halftone{position:absolute;inset:0;z-index:0;opacity:.5;mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.5) 60%,transparent)}
+.hero-inner{position:relative;z-index:1}
+.hero-corners span{position:absolute;color:var(--ink-soft)}
+.hero-corners .c1{top:118px;left:28px}
+.hero-corners .c2{top:118px;right:28px}
+.hero-tagline{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.hero-tagline .regmark{color:var(--stamp)}
+.hero h1{font-family:var(--ff-d);text-transform:uppercase;line-height:.92;letter-spacing:.01em}
+.hero h1 .row{display:block;font-size:clamp(3.4rem,11vw,8.4rem)}
+.hero h1 .row.accent{color:var(--stamp)}
+.hero h1 .row small{font-family:var(--ff-b);font-weight:400;font-style:italic;text-transform:none;font-size:.32em;letter-spacing:0;display:inline-block;margin-left:14px;color:var(--ink-soft);vertical-align:middle}
+.hero-stamp{
+  position:absolute;top:130px;right:28px;width:118px;height:118px;border:2px solid var(--ink);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(8deg);
+  font-family:var(--ff-m);font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;text-align:center;color:var(--ink);
+}
+.hero-stamp::before{content:"";position:absolute;inset:8px;border:1px solid var(--ink);border-radius:50%}
+.hero-actions{display:flex;align-items:center;gap:22px;margin-top:42px;flex-wrap:wrap}
+.btn{font-family:var(--ff-m);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;padding:14px 30px;border-radius:var(--r);display:inline-flex;align-items:center;gap:10px;transition:.2s;border:1.5px solid var(--ink)}
+.btn-solid{background:var(--ink);color:var(--paper2)}
+.btn-solid:hover{background:var(--stamp);border-color:var(--stamp)}
+.btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper2)}
+.hero-foot{margin-top:70px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero-foot p{font-family:var(--ff-m);font-size:.7rem;color:var(--ink-soft);max-width:300px}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--ink);overflow:hidden;padding:13px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.marquee-track{display:flex;gap:26px;width:max-content;animation:mq 26s linear infinite;white-space:nowrap}
+.marquee-track span{font-family:var(--ff-m);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--paper2)}
+.marquee-track span.dot{color:var(--stamp)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ SECTION HEADS ============ */
+.section{padding:96px 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:54px;flex-wrap:wrap}
+.shead h2{font-family:var(--ff-d);text-transform:uppercase;font-size:clamp(2rem,5vw,3.6rem);line-height:1;letter-spacing:.01em}
+.shead h2 i{font-family:var(--ff-b);font-style:italic;font-weight:400;color:var(--stamp);text-transform:none}
+
+/* ============ INTRO ============ */
+.intro{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.intro-grid h2{font-family:var(--ff-d);text-transform:uppercase;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:18px 0 22px}
+.intro-grid h2 i{font-family:var(--ff-b);font-style:italic;font-weight:400;color:var(--stamp);text-transform:none}
+.intro-grid p{color:var(--ink-soft);max-width:480px;margin-bottom:10px}
+.tag-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.chip{
+  font-family:var(--ff-m);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;
+  border:1px dashed var(--line);border-radius:30px;padding:8px 16px;display:flex;gap:8px;align-items:baseline;color:var(--ink-soft)
+}
+.chip b{font-family:var(--ff-d);font-size:1.05rem;color:var(--ink);letter-spacing:0}
+.process-card{background:var(--paper);border:1px solid var(--line);padding:30px;position:relative}
+.process-card .regmark{position:absolute;top:14px;right:14px;color:var(--ink-soft)}
+.process-card h3{font-family:var(--ff-m);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:22px}
+.proc-step{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line-soft)}
+.proc-step:first-of-type{border-top:none}
+.proc-n{font-family:var(--ff-d);font-size:1.5rem;color:var(--stamp);min-width:34px}
+.proc-step strong{display:block;font-size:.92rem;margin-bottom:3px}
+.proc-step span{font-size:.84rem;color:var(--ink-soft)}
+
+/* ============ CATÁLOGO ============ */
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.flt{
+  font-family:var(--ff-m);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:9px 18px;border:1px solid var(--ink);border-radius:30px;background:transparent;color:var(--ink);cursor:pointer;transition:.2s
+}
+.flt.active,.flt:hover{background:var(--ink);color:var(--paper2)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tag-card{
+  position:relative;background:var(--paper2);border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+}
+.tag-card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(28,24,19,.12)}
+.tag-card.hidden{display:none}
+.perf{display:flex;align-items:center;gap:5px;padding:10px 14px 0}
+.perf .hole{width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.perf .dash{flex:1;height:0;border-top:1px dashed var(--line)}
+.swatch{
+  margin:14px;height:230px;position:relative;border-radius:1px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.swatch svg{width:78px;height:78px;opacity:.92}
+.sku{position:absolute;top:10px;left:10px;font-family:var(--ff-m);font-size:.64rem;letter-spacing:.05em;padding:3px 8px;background:rgba(244,238,224,.85);color:var(--ink)}
+.stamp-badge{
+  position:absolute;top:10px;right:10px;font-family:var(--ff-m);font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;
+  padding:4px 10px;border:1.5px solid currentColor;border-radius:30px;transform:rotate(4deg);background:var(--paper2)
+}
+.tag-info{padding:6px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag-cat{font-family:var(--ff-m);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.tag-name{font-family:var(--ff-d);font-size:1.5rem;text-transform:uppercase;line-height:1}
+.tag-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.tag-price{font-family:var(--ff-m);font-weight:700;font-size:1.05rem}
+.tag-buy{font-family:var(--ff-m);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:8px 16px;border:1px solid var(--ink);transition:.2s}
+.tag-buy:hover{background:var(--ink);color:var(--paper2)}
+
+/* ============ A MEDIDA (dark) ============ */
+.custom{background:var(--ink);color:var(--paper2)}
+.custom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.custom p.lead{color:rgba(244,238,224,.65);max-width:460px;margin:18px 0 36px}
+.custom .proc-step{border-top-color:rgba(244,238,224,.12)}
+.custom .proc-step strong{color:var(--paper2)}
+.custom .proc-step span{color:rgba(244,238,224,.55)}
+.custom-visual{display:flex;align-items:center;justify-content:center;position:relative}
+.custom-visual svg{width:100%;max-width:300px}
+.custom-visual .regmark{position:absolute;color:rgba(244,238,224,.3)}
+.custom-visual .r1{top:0;left:6%}
+.custom-visual .r2{bottom:4%;right:4%}
+
+/* ============ RESEÑAS ============ */
+.reviews-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.review-main{
+  background:var(--paper2);border:1px solid var(--line);padding:46px;position:relative;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.review-main .quotemark{position:absolute;top:24px;left:30px;font-family:var(--ff-d);font-size:5.5rem;color:var(--line-soft);line-height:1}
+.review-main blockquote{font-size:1.18rem;font-style:italic;line-height:1.6;position:relative;z-index:1;margin-bottom:26px}
+.review-stack{display:flex;flex-direction:column;gap:22px}
+.review-card{background:var(--paper2);border:1px solid var(--line);padding:24px 26px;flex:1}
+.review-card blockquote{font-size:.92rem;font-style:italic;color:var(--ink-soft);line-height:1.6;margin-bottom:14px}
+.stars{font-family:var(--ff-m);color:var(--stamp);letter-spacing:2px;font-size:.85rem;margin-bottom:12px;display:block}
+.rav{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper2);font-family:var(--ff-m);font-size:.66rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rev-who{display:flex;align-items:center;gap:10px}
+.rev-who strong{display:block;font-size:.84rem}
+.rev-who span{font-size:.74rem;color:var(--ink-soft);font-family:var(--ff-m)}
+
+/* ============ CONTACTO ============ */
+.contact{background:var(--ink);color:var(--paper2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact p.lead{color:rgba(244,238,224,.62);max-width:380px;margin:18px 0 32px}
+.wa-row{
+  display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid rgba(244,238,224,.18);
+  border-radius:var(--r);margin-bottom:30px;transition:.2s
+}
+.wa-row:hover{border-color:var(--stamp);background:rgba(207,69,32,.08)}
+.wa-ic{width:38px;height:38px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.wa-row strong{display:block;font-size:.9rem}
+.wa-row span{font-size:.78rem;color:rgba(244,238,224,.55)}
+.wa-row .arrow{margin-left:auto;transition:transform .2s}
+.wa-row:hover .arrow{transform:translateX(4px);color:var(--stamp)}
+.soc-label{font-family:var(--ff-m);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,238,224,.4);margin-bottom:12px}
+.soc-row{display:flex;gap:10px}
+.soc-row a{display:flex;align-items:center;gap:7px;font-family:var(--ff-m);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;padding:9px 15px;border:1px solid rgba(244,238,224,.18);color:rgba(244,238,224,.6);transition:.2s}
+.soc-row a:hover{border-color:var(--stamp);color:var(--paper2)}
+
+/* formulario tipo "ticket de pedido" */
+.ticket{background:var(--paper2);color:var(--ink);padding:38px 36px;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;width:18px;height:18px;background:var(--ink);border-radius:50%}
+.ticket::before{top:-9px;left:-9px}
+.ticket::after{top:-9px;right:-9px}
+.ticket h3{font-family:var(--ff-d);text-transform:uppercase;font-size:1.5rem;margin-bottom:6px}
+.ticket .tsub{font-family:var(--ff-m);font-size:.7rem;color:var(--ink-soft);letter-spacing:.04em;margin-bottom:26px;display:block}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-family:var(--ff-m);font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+input,select,textarea{
+  font-family:var(--ff-b);font-size:.92rem;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);padding:11px 14px;outline:none;transition:border-color .2s;border-radius:1px;-webkit-appearance:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--stamp)}
+textarea{resize:vertical}
+.submit{
+  width:100%;background:var(--ink);color:var(--paper2);font-family:var(--ff-m);font-size:.78rem;letter-spacing:.05em;
+  text-transform:uppercase;padding:14px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px;transition:.2s
+}
+.submit:hover{background:var(--stamp)}
+
+/* ============ FOOTER ============ */
+.footer{padding:50px 0 30px;border-top:1px solid var(--line)}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.footer-logo{font-family:var(--ff-d);font-size:1.7rem;text-transform:uppercase}
+.footer-logo span{color:var(--stamp)}
+.footer p{font-family:var(--ff-m);font-size:.72rem;color:var(--ink-soft);margin-top:6px}
+.footer-nav{display:flex;gap:22px}
+.footer-nav a{font-family:var(--ff-m);font-size:.7rem;text-transform:uppercase;color:var(--ink-soft)}
+.footer-nav a:hover{color:var(--stamp)}
+.footer-right{text-align:right;font-family:var(--ff-m);font-size:.7rem;color:var(--ink-soft)}
+
+/* ============ WA FLOAT ============ */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:999;width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(37,211,102,.4);transition:.2s
+}
+.wa-float:hover{transform:scale(1.08) translateY(-2px)}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .intro-grid,.custom-grid,.contact-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero-stamp{display:none}
+}
+@media(max-width:680px){
+  .nav-menu{display:none}
+  .nav-menu.open{
+    display:flex;flex-direction:column;position:fixed;inset:0;top:64px;background:var(--paper);
+    z-index:250;align-items:center;justify-content:center;gap:28px;font-size:1.1rem
+  }
+  .burger{display:flex}
+  .grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  .hero{padding-top:120px}
+  .hero-corners{display:none}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .footer-right{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">PAR<span>DO</span></a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#catalogo">Colección</a></li>
+      <li><a href="#medida">A medida</a></li>
+      <li><a href="#resenas">Reseñas</a></li>
+      <li><a href="#pedido" class="nav-cta">Hacer pedido</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menú"><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="halftone"></div>
+  <div class="hero-corners">
+    <span class="c1"><svg width="26" height="26"><path d="M0 0H26M0 0V26" stroke="currentColor" stroke-width="1"/></svg></span>
+    <span class="c2"><svg width="26" height="26"><path d="M26 0H0M26 0V26" stroke="currentColor" stroke-width="1"/></svg></span>
+  </div>
+  <div class="hero-stamp">HECHO EN<br>COLOMBIA</div>
+  <div class="wrap hero-inner">
+    <div class="hero-tagline">
+      <span class="regmark"><span></span></span>
+      <span class="eyebrow" style="color:var(--ink-soft)">Colección 002 — disponible ahora</span>
+    </div>
+    <h1>
+      <span class="row">DISEÑOS</span>
+      <span class="row accent">PROPIOS<small>no copias de catálogo</small></span>
+      <span class="row">TU HISTORIA</span>
+    </h1>
+    <div class="hero-actions">
+      <a href="#catalogo" class="btn btn-solid">Ver colección</a>
+      <a href="#medida" class="btn btn-line">Diseño personalizado →</a>
+    </div>
+    <div class="hero-foot">
+      <p>Camisas de autor, producidas en pequeños lotes en Colombia. Cada diseño nace de una idea real, no de una plantilla.</p>
+      <span class="eyebrow">Scroll <span class="regmark"><span></span></span></span>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>PARDO</span><span class="dot">●</span>
+    <span>DISEÑO PROPIO</span><span class="dot">●</span>
+    <span>HECHO EN COLOMBIA</span><span class="dot">●</span>
+    <span>LOTES PEQUEÑOS</span><span class="dot">●</span>
+    <span>A TU MEDIDA</span><span class="dot">●</span>
+    <span>PARDO</span><span class="dot">●</span>
+    <span>DISEÑO PROPIO</span><span class="dot">●</span>
+    <span>HECHO EN COLOMBIA</span><span class="dot">●</span>
+    <span>LOTES PEQUEÑOS</span><span class="dot">●</span>
+    <span>A TU MEDIDA</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap section">
+    <div class="intro-grid">
+      <div class="reveal">
+        <span class="eyebrow">001 <span class="regmark"><span></span></span> Quiénes somos</span>
+        <h2>Una camisa no es solo ropa —<br>es <i>una declaración.</i></h2>
+        <p>En PARDO diseñamos cada pieza desde cero: ilustración, paleta y corte propios, ejecutados con materiales seleccionados y atención al detalle que se nota desde la primera puesta.</p>
+        <p>Diseño colombiano, sin disculpas y sin atajos.</p>
+        <div class="tag-row">
+          <span class="chip"><b>+200</b> clientes</span>
+          <span class="chip"><b>100%</b> diseño propio</span>
+          <span class="chip"><b>7–10</b> días de entrega</span>
+        </div>
+      </div>
+      <div class="process-card reveal">
+        <span class="regmark"><span></span></span>
+        <h3>Cómo trabajamos</h3>
+        <div class="proc-step">
+          <span class="proc-n">01</span>
+          <div><strong>Idea</strong><span>Nace de un concepto real: música, ciudad, una frase.</span></div>
+        </div>
+        <div class="proc-step">
+          <span class="proc-n">02</span>
+          <div><strong>Boceto</strong><span>Diseño digital propio, sin plantillas genéricas.</span></div>
+        </div>
+        <div class="proc-step">
+          <span class="proc-n">03</span>
+          <div><strong>Producción</strong><span>Lote pequeño, control de calidad pieza por pieza.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="section" id="catalogo">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div>
+        <span class="eyebrow">002 <span class="regmark"><span></span></span> Colección</span>
+        <h2>Nuestros <i>diseños</i></h2>
+      </div>
+      <div class="filters">
+        <button class="flt active" data-f="all">Todos</button>
+        <button class="flt" data-f="casual">Casual</button>
+        <button class="flt" data-f="premium">Premium</button>
+        <button class="flt" data-f="limitada">Ed. limitada</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="tag-card reveal" data-cat="casual">
+        <div class="perf"><div class="hole"></div><div class="dash"></div><div class="hole"></div></div>
+        <div class="swatch" style="background:#c9c0ab">
+          <span class="sku">CAS—01</span>
+          <span class="stamp-badge" style="color:#37502c">Nuevo</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="#1c1813" stroke-width="2"><path d="M30 18 L14 36 L24 41 L24 86 L76 86 L76 41 L86 36 L70 18 L60 26 C54 31 46 31 40 26 Z"/></svg>
+        </div>
+        <div class="tag-info">
+          <span class="tag-cat">Casual · Piedra</span>
+          <h3 class="tag-name">Minimal Línea</h3>
+          <div class="tag-bottom">
+            <span class="tag-price">$85.000</span>
+            <a href="#pedido" class="tag-buy" data-product="Minimal Línea">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tag-card reveal" data-cat="premium">
+        <div class="perf"><div class="hole"></div><div class="dash"></div><div class="hole"></div></div>
+        <div class="swatch" style="background:#1f1d19">
+          <span class="sku" style="background:rgba(28,24,19,.7);color:#f4eee0">PRM—02</span>
+          <span class="stamp-badge" style="color:#cf4520">Premium</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="#f4eee0" stroke-width="2"><path d="M30 18 L14 36 L24 41 L24 86 L76 86 L76 41 L86 36 L70 18 L60 26 C54 31 46 31 40 26 Z"/></svg>
+        </div>
+        <div class="tag-info">
+          <span class="tag-cat">Premium · Noche</span>
+          <h3 class="tag-name">Urban Block</h3>
+          <div class="tag-bottom">
+            <span class="tag-price">$110.000</span>
+            <a href="#pedido" class="tag-buy" data-product="Urban Block">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tag-card reveal" data-cat="limitada">
+        <div class="perf"><div class="hole"></div><div class="dash"></div><div class="hole"></div></div>
+        <div class="swatch" style="background:#cdbb93">
+          <span class="sku">LTD—03</span>
+          <span class="stamp-badge" style="color:#cf4520">30 uds.</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="#1c1813" stroke-width="2"><path d="M30 18 L14 36 L24 41 L24 86 L76 86 L76 41 L86 36 L70 18 L60 26 C54 31 46 31 40 26 Z"/></svg>
+        </div>
+        <div class="tag-info">
+          <span class="tag-cat">Edición limitada</span>
+          <h3 class="tag-name">Nocturna</h3>
+          <div class="tag-bottom">
+            <span class="tag-price">$135.000</span>
+            <a href="#pedido" class="tag-buy" data-product="Nocturna">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tag-card reveal" data-cat="casual">
+        <div class="perf"><div class="hole"></div><div class="dash"></div><div class="hole"></div></div>
+        <div class="swatch" style="background:#d9c9a3">
+          <span class="sku">CAS—04</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="#1c1813" stroke-width="2"><path d="M30 18 L14 36 L24 41 L24 86 L76 86 L76 41 L86 36 L70 18 L60 26 C54 31 46 31 40 26 Z"/></svg>
+        </div>
+        <div class="tag-info">
+          <span class="tag-cat">Casual · Arena</span>
+          <h3 class="tag-name">Arena</h3>
+          <div class="tag-bottom">
+            <span class="tag-price">$85.000</span>
+            <a href="#pedido" class="tag-buy" data-product="Arena">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tag-card reveal" data-cat="premium">
+        <div class="perf"><div class="hole"></div><div class="dash"></div><div class="hole"></div></div>
+        <div class="swatch" style="background:#8d8a82">
+          <span class="sku">PRM—05</span>
+          <span class="stamp-badge" style="color:#cf4520">Premium</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="#1c1813" stroke-width="2"><path d="M30 18 L14 36 L24 41 L24 86 L76 86 L76 41 L86 36 L70 18 L60 26 C54 31 46 31 40 26 Z"/></svg>
+        </div>
+        <div class="tag-info">
+          <span class="tag-cat">Premium · Carbón</span>
+          <h3 class="tag-name">Grieta</h3>
+          <div class="tag-bottom">
+            <span class="tag-price">$110.000</span>
+            <a href="#pedido" class="tag-buy" data-product="Grieta">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tag-card reveal" data-cat="limitada">
+        <div class="perf"><div class="hole"></div><div class="dash"></div><div class="hole"></div></div>
+        <div class="swatch" style="background:#f1ece0">
+          <span class="sku">LTD—06</span>
+          <span class="stamp-badge" style="color:#37502c">Bestseller</span>
+          <svg viewBox="0 0 100 100" fill="none" stroke="#1c1813" stroke-width="2"><path d="M30 18 L14 36 L24 41 L24 86 L76 86 L76 41 L86 36 L70 18 L60 26 C54 31 46 31 40 26 Z"/></svg>
+        </div>
+        <div class="tag-info">
+          <span class="tag-cat">Edición limitada</span>
+          <h3 class="tag-name">Blanco Puro</h3>
+          <div class="tag-bottom">
+            <span class="tag-price">$120.000</span>
+            <a href="#pedido" class="tag-buy" data-product="Blanco Puro">Pedir</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- A MEDIDA -->
+<section class="custom" id="medida">
+  <div class="wrap section">
+    <div class="custom-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:rgba(244,238,224,.5)">003 <span class="regmark" style="color:#cf4520"><span></span></span> A tu medida</span>
+        <h2 style="font-family:var(--ff-d);text-transform:uppercase;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:18px 0 0;color:var(--paper2)">Tu idea. <i style="font-family:var(--ff-b);font-style:italic;font-weight:400;color:#cf4520">Nuestra ejecución.</i></h2>
+        <p class="lead">Tienes un logo, una frase, un concepto. Lo convertimos en una camisa real, con calidad que se nota. Pedidos desde 1 unidad.</p>
+        <div class="proc-step" style="border-top:none">
+          <span class="proc-n">01</span>
+          <div><strong>Cuéntanos tu idea</strong><span>Por WhatsApp o el formulario, con referencias si las tienes.</span></div>
+        </div>
+        <div class="proc-step">
+          <span class="proc-n">02</span>
+          <div><strong>Aprobamos el diseño</strong><span>Te enviamos un boceto digital antes de producir nada.</span></div>
+        </div>
+        <div class="proc-step">
+          <span class="proc-n">03</span>
+          <div><strong>Producción y envío</strong><span>7–10 días hábiles. Envíos a todo Colombia.</span></div>
+        </div>
+        <a href="https://wa.me/573102841427?text=Hola%20PARDO!%20Quiero%20un%20dise%C3%B1o%20personalizado" target="_blank" rel="noopener" class="btn btn-solid" style="margin-top:34px;background:#cf4520;border-color:#cf4520">Iniciar mi diseño</a>
+      </div>
+      <div class="custom-visual reveal">
+        <span class="regmark r1"><span></span></span>
+        <span class="regmark r2"><span></span></span>
+        <svg viewBox="0 0 220 260" fill="none">
+          <path d="M70 36 L26 78 L48 88 L48 230 L172 230 L172 88 L194 78 L150 36 L132 52 C120 62 100 62 88 52 Z" stroke="rgba(244,238,224,.5)" stroke-width="1.4" stroke-dasharray="5 4"/>
+          <path d="M88 52 C100 64 120 64 132 52 L135 86 L85 86 Z" stroke="rgba(244,238,224,.35)" stroke-width="1.4"/>
+          <text x="110" y="165" text-anchor="middle" font-family="Anton" font-size="40" fill="#cf4520" letter-spacing="2">TÚ</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEÑAS -->
+<section class="section" id="resenas">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div>
+        <span class="eyebrow">004 <span class="regmark"><span></span></span> Clientes</span>
+        <h2>Lo que dicen <i>de PARDO</i></h2>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-main reveal">
+        <div>
+          <span class="quotemark">"</span>
+          <blockquote>Pedí un diseño personalizado con el logo de mi banda y quedó impresionante. La calidad de la tela y el acabado de la estampa superó todo lo que esperaba. Ya voy por la tercera.</blockquote>
+        </div>
+        <div>
+          <span class="stars">★★★★★</span>
+          <div class="rev-who">
+            <div class="rav">SM</div>
+            <div><strong>Santiago M.</strong><span>Bogotá · Diseño personalizado</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="review-stack">
+        <div class="review-card reveal">
+          <span class="stars">★★★★★</span>
+          <blockquote>"Los diseños son originales de verdad. Se nota la intención detrás de cada pieza."</blockquote>
+          <div class="rev-who"><div class="rav">LC</div><div><strong>Laura C.</strong><span>Medellín</span></div></div>
+        </div>
+        <div class="review-card reveal">
+          <span class="stars">★★★★★</span>
+          <blockquote>"Tres camisas y todas aguantan perfecto el lavado. El color no se va."</blockquote>
+          <div class="rev-who"><div class="rav">AV</div><div><strong>Andrés V.</strong><span>Cali</span></div></div>
+        </div>
+        <div class="review-card reveal">
+          <span class="stars">★★★★★</span>
+          <blockquote>"Me enviaron el boceto antes de producir y pudimos ajustarlo. Atención increíble."</blockquote>
+          <div class="rev-who"><div class="rav">JP</div><div><strong>Juliana P.</strong><span>Barranquilla</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO / PEDIDO -->
+<section class="contact" id="pedido">
+  <div class="wrap section">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:rgba(244,238,224,.5)">005 <span class="regmark" style="color:#cf4520"><span></span></span> Pedidos</span>
+        <h2 style="font-family:var(--ff-d);text-transform:uppercase;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;margin:18px 0 0;color:var(--paper2)">Hagamos <i style="font-family:var(--ff-b);font-style:italic;font-weight:400;color:#cf4520">tu camisa.</i></h2>
+        <p class="lead">Escríbenos directamente o llena el formulario. Respondemos en menos de 24 horas.</p>
+
+        <a href="https://wa.me/573102841427" target="_blank" rel="noopener" class="wa-row">
+          <div class="wa-ic">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 22a10 10 0 01-5.1-1.4l-3.7 1 1-3.6A10 10 0 1112 22Z"/></svg>
+          </div>
+          <div><strong>WhatsApp directo</strong><span>+57 310 284 1427</span></div>
+          <span class="arrow">→</span>
+        </a>
+
+        <p class="soc-label">Síguenos</p>
+        <div class="soc-row">
+          <a href="#" title="Agregar enlace real de Instagram">Instagram</a>
+          <a href="#" title="Agregar enlace real de TikTok">TikTok</a>
+          <a href="#" title="Agregar enlace real de Facebook">Facebook</a>
+        </div>
+      </div>
+
+      <form class="ticket reveal" id="orderForm">
+        <span class="tsub">Orden N.º ——— · PARDO</span>
+        <h3>Hacer un pedido</h3>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Tu nombre completo" required/>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="ciudad">Ciudad</label>
+            <input type="text" id="ciudad" placeholder="Tu ciudad" required/>
+          </div>
+          <div class="field">
+            <label for="talla">Talla</label>
+            <select id="talla" required>
+              <option value="">—</option>
+              <option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tipo">Tipo de pedido</label>
+          <select id="tipo" required>
+            <option value="">Selecciona</option>
+            <option>Diseño del catálogo</option>
+            <option>Diseño personalizado</option>
+            <option>Pedido corporativo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="msg">Detalle / referencia</label>
+          <textarea id="msg" rows="4" placeholder="Cuéntanos qué necesitas..."></textarea>
+        </div>
+        <button type="submit" class="submit">
+          Enviar por WhatsApp
+          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 22a10 10 0 01-5.1-1.4l-3.7 1 1-3.6A10 10 0 1112 22Z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="footer-logo">PAR<span>DO</span></div>
+      <p>Diseño propio. Calidad sin atajos. Colombia.</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="#catalogo">Colección</a>
+      <a href="#medida">A medida</a>
+      <a href="#resenas">Reseñas</a>
+      <a href="#pedido">Contacto</a>
+    </nav>
+    <div class="footer-right">© 2025 PARDO</div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/573102841427?text=Hola%20PARDO!%20Quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp PARDO">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 22a10 10 0 01-5.1-1.4l-3.7 1 1-3.6A10 10 0 1112 22Z"/></svg>
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('stuck', window.scrollY > 30);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  const burger = document.getElementById('burger');
+  const navMenu = document.getElementById('navMenu');
+  burger.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+  });
+  navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navMenu.classList.remove('open'); burger.classList.remove('open');
+  }));
+
+  const flts = document.querySelectorAll('.flt');
+  const cards = document.querySelectorAll('.tag-card');
+  flts.forEach(btn => btn.addEventListener('click', () => {
+    flts.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f));
+  }));
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {threshold:.15, rootMargin:'0px 0px -50px 0px'});
+    revealEls.forEach(el => io.observe(el));
+  } else revealEls.forEach(el => el.classList.add('in'));
+
+  document.querySelectorAll('.tag-buy').forEach(btn => btn.addEventListener('click', () => {
+    const p = btn.dataset.product;
+    const tipo = document.getElementById('tipo');
+    const msg = document.getElementById('msg');
+    if (tipo) tipo.value = 'Diseño del catálogo';
+    if (msg && !msg.value.includes(p)) msg.value = `Me interesa el diseño "${p}".`;
+  }));
+
+  const form = document.getElementById('orderForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const lineas = [
+      'Hola PARDO! Quiero hacer un pedido.',
+      `Nombre: ${v('nombre')}`,
+      `Ciudad: ${v('ciudad')}`,
+      `Talla: ${v('talla')}`,
+      `Tipo de pedido: ${v('tipo')}`,
+    ];
+    if (v('msg')) lineas.push(`Detalle: ${v('msg')}`);
+    window.open(`https://wa.me/573102841427?text=${encodeURIComponent(lineas.join('\n'))}`, '_blank', 'noopener');
+  });
+});
+</script>
+</body>
+</html>
